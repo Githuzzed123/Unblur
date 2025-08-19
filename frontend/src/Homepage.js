@@ -299,29 +299,39 @@ const Homepage = () => {
               </div>
 
               {/* Portfolio Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredImages.map((image, index) => (
-                  <div 
-                    key={image.id}
-                    className={`group relative overflow-hidden rounded-lg bg-gray-100 aspect-square transform transition-all duration-700 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
-                    style={{ transitionDelay: `${index * 100}ms` }}
-                  >
-                    <img 
-                      src={image.imageUrl}
-                      alt={image.alt}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="text-center text-white">
-                        <h3 className="text-lg font-semibold mb-2">{image.title}</h3>
-                        <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
-                          View Details
-                        </Badge>
+              {filteredImages.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredImages.map((image, index) => (
+                    <div 
+                      key={image.id}
+                      className={`group relative overflow-hidden rounded-lg bg-gray-100 aspect-square transform transition-all duration-700 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
+                      style={{ transitionDelay: `${index * 100}ms` }}
+                    >
+                      <img 
+                        src={image.imageUrl}
+                        alt={image.alt}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div className="text-center text-white">
+                          <h3 className="text-lg font-semibold mb-2">{image.title}</h3>
+                          <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                            View Details
+                          </Badge>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-20">
+                  <Camera className="w-16 h-16 mx-auto text-gray-300 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 mb-2">Portfolio Coming Soon</h3>
+                  <p className="text-gray-500 max-w-md mx-auto">
+                    We're currently curating our best work to showcase here. Check back soon to see our amazing photography!
+                  </p>
+                </div>
+              )}
             </>
           ) : (
             <p className="text-center text-gray-500">Failed to load portfolio</p>
